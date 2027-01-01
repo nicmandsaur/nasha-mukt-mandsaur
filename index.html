@@ -133,6 +133,45 @@
                 <label class="option"><input type="radio" name="attempt" value="15" data-text="Tried but failed"> प्रयास किया, पर नशा नहीं छोड़ पाया</label>
                 <label class="option"><input type="radio" name="attempt" value="0" data-text="Tried and helped"> प्रयास किया और कुछ हद तक नशा छोड़ने में मदद भी हुई</label>
             </div>
+
+            <!-- Q7 (New_Q1) -->
+            <div class="question-group">
+                <label class="q-label">7. नशे पर आप हर हफ्ते लगभग कितना पैसा खर्च करते हैं? *</label>
+                <label class="option"><input type="radio" name="new_q1" value="0" data-text="100 रु से कम" required> 100 रु से कम</label>
+                <label class="option"><input type="radio" name="new_q1" value="5" data-text="1000 रु तक"> 1000 रु तक</label>
+                <label class="option"><input type="radio" name="new_q1" value="10" data-text="हज़ार से ज्यादा"> हज़ार से ज्यादा</label>
+            </div>
+
+            <!-- Q8 (New_Q2) -->
+            <div class="question-group">
+                <label class="q-label">8. नशा करने के बाद आपको कैसा महसूस होता है? *</label>
+                <label class="option"><input type="radio" name="new_q2" value="5" data-text="आराम / शांति" required> आराम / शांति</label>
+                <label class="option"><input type="radio" name="new_q2" value="5" data-text="तनाव से मुक्ति"> तनाव से मुक्ति</label>
+                <label class="option"><input type="radio" name="new_q2" value="5" data-text="उत्तेजना"> उत्तेजना</label>
+            </div>
+
+            <!-- Q9 (New_Q3) -->
+            <div class="question-group">
+                <label class="q-label">9. नशे का आपके जीवन पर क्या असर हुआ? *</label>
+                <label class="option"><input type="radio" name="new_q3" value="5" data-text="व्यक्तिगत" required> व्यक्तिगत</label>
+                <label class="option"><input type="radio" name="new_q3" value="5" data-text="सामाजिक"> सामाजिक</label>
+                <label class="option"><input type="radio" name="new_q3" value="5" data-text="आर्थिक"> आर्थिक</label>
+                <label class="option"><input type="radio" name="new_q3" value="5" data-text="सभी"> सभी</label>
+            </div>
+
+            <!-- Q10 (New_Q4) -->
+            <div class="question-group">
+                <label class="q-label">10. क्या आपको हाल में ऐसा लगा है कि पहले जैसा असर पाने के लिए आपको ज्यादा नशा करना पड़ रहा है? *</label>
+                <label class="option"><input type="radio" name="new_q4" value="5" data-text="हाँ" required> हाँ</label>
+                <label class="option"><input type="radio" name="new_q4" value="0" data-text="नहीं"> नहीं</label>
+            </div>
+
+            <!-- Q11 (New_Q5) -->
+            <div class="question-group">
+                <label class="q-label">11. क्या आप नशे के हानिकारक प्रभावों के बारे में जानते हैं? *</label>
+                <label class="option"><input type="radio" name="new_q5" value="0" data-text="हाँ" required> हाँ</label>
+                <label class="option"><input type="radio" name="new_q5" value="0" data-text="नहीं"> नहीं</label>
+            </div>
         </div>
 
         <button type="submit" class="btn" id="mainSubmitBtn">सबमिट करें (Submit)</button>
@@ -168,7 +207,7 @@
         <div class="alert-safe">
             <h3 style="margin-top:0; color:#2a9d8f;" id="finalHeading">🙏 धन्यवाद!</h3>
             <p style="font-size:16px; line-height:1.5; margin-bottom:0;" id="finalText">
-              सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।
+              सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।
             </p>
         </div>
         <div class="helpline-box">
@@ -179,8 +218,8 @@
 </div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZEYyaWRfR-ibKp84atgBqmScbRAzLSaYgf5NeSEflqnwnZb1JdCt5Do42TV3vY2oy_A/exec";
-    const ADMIN_HELPLINE = "14416";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQmAuFPHkvyhjnvOgPno5IRRlPcoO_HJxb6UuxVXlyXnONAr8RL6SXB0ZEabyYG0xm7g/exec";
+    const ADMIN_HELPLINE = "14446";
     document.getElementById("helplineDisplay").innerText = ADMIN_HELPLINE;
 
     let schoolDataMap = {};
@@ -189,7 +228,6 @@
     let currentStudentMode = 'none';
     let formDataCache = {};
 
-    
     function buildHierarchy(dataArray) {
         const grouped = {};
         dataArray.forEach(item => {
@@ -276,7 +314,6 @@
             block.required = true;
             type.required = false;
             name.required = false;
-            
             populateBlocks(schoolDataMap);
         } else {
             studentDiv.classList.add("hidden");
@@ -336,14 +373,17 @@
     function toggleAddictionQuestions(doesConsume) {
         const followUp = document.getElementById("addictionFollowUp");
         const radioInputs = followUp.querySelectorAll('input[type="radio"]');
+        const requiredGroups = [
+            "pressure", "peer_pressure", "duration", "frequency", "attempt",
+            "new_q1", "new_q2", "new_q3", "new_q4", "new_q5"
+        ];
 
         if (doesConsume) {
             followUp.classList.remove("hidden");
-            document.querySelector('input[name="pressure"]').required = true;
-            document.querySelector('input[name="peer_pressure"]').required = true;
-            document.querySelector('input[name="duration"]').required = true;
-            document.querySelector('input[name="frequency"]').required = true;
-            document.querySelector('input[name="attempt"]').required = true;
+            requiredGroups.forEach(groupName => {
+                const firstInput = document.querySelector(`input[name="${groupName}"]`);
+                if (firstInput) firstInput.required = true;
+            });
         } else {
             followUp.classList.add("hidden");
             radioInputs.forEach(input => {
@@ -352,7 +392,6 @@
             });
         }
     }
-
 
     function normalizeBlockName(rawBlock) {
         if (!rawBlock) return "";
@@ -367,7 +406,7 @@
         const masterBlocks = [
             { name: "मंदसौर", aliases: ["मन्दसौर", "मंदसोर", "मन्दसोर"] },
             { name: "सीतामऊ", aliases: ["सीतामउ", "सितामऊ", "सितामउ"] },
-            { name: "मल्हारगढ़", aliases: ["मल्हारगढ़", "मल्हारगड", "मल्हारगढ़"] },
+            { name: "मल्हारगढ़", aliases: ["मल्हारगढ़", "मल्हारगड", "मल्हारगढ़"] },
             { name: "गरोठ", aliases: ["गरोठ"] },
             { name: "भानपुरा", aliases: ["भानपुरा"] }
         ];
@@ -435,10 +474,10 @@
 
         const schoolType = isStudentCategory ? document.getElementById("schoolTypeSelect").value : "N/A";
         const schoolName = isStudentCategory ? document.getElementById("schoolNameSelect").value : "N/A";
-        
+
         const addictionEl = document.querySelector('input[name="addiction"]:checked');
         const addictionText = addictionEl.getAttribute("data-text");
-        const addictionScore = parseInt(addictionEl.value);
+        const addictionScore = parseInt(addictionEl.value, 10);
 
         if (addictionText === "No") {
             formDataCache = {
@@ -455,7 +494,12 @@
                 attempt: "N/A",
                 score: 0,
                 name: "Not Applicable",
-                mobile: "Not Applicable"
+                mobile: "Not Applicable",
+                newQ1: "N/A",
+                newQ2: "N/A",
+                newQ3: "N/A",
+                newQ4: "N/A",
+                newQ5: "N/A"
             };
 
             document.getElementById("mainSubmitBtn").disabled = true;
@@ -474,12 +518,23 @@
         const frequencyEl = document.querySelector('input[name="frequency"]:checked');
         const attemptEl = document.querySelector('input[name="attempt"]:checked');
 
-        const totalScore = addictionScore + 
-                           parseInt(pressureEl.value) + 
-                           parseInt(peerEl.value) + 
-                           parseInt(durationEl.value) + 
-                           parseInt(frequencyEl.value) + 
-                           parseInt(attemptEl.value);
+        const newQ1El = document.querySelector('input[name="new_q1"]:checked');
+        const newQ2El = document.querySelector('input[name="new_q2"]:checked');
+        const newQ3El = document.querySelector('input[name="new_q3"]:checked');
+        const newQ4El = document.querySelector('input[name="new_q4"]:checked');
+        const newQ5El = document.querySelector('input[name="new_q5"]:checked');
+
+        const totalScore = addictionScore +
+                           parseInt(pressureEl.value, 10) +
+                           parseInt(peerEl.value, 10) +
+                           parseInt(durationEl.value, 10) +
+                           parseInt(frequencyEl.value, 10) +
+                           parseInt(attemptEl.value, 10) +
+                           parseInt(newQ1El.value, 10) +
+                           parseInt(newQ2El.value, 10) +
+                           parseInt(newQ3El.value, 10) +
+                           parseInt(newQ4El.value, 10) +
+                           parseInt(newQ5El.value, 10);
 
         formDataCache = {
             gender: gender,
@@ -493,16 +548,24 @@
             duration: durationEl.getAttribute("data-text"),
             frequency: frequencyEl.getAttribute("data-text"),
             attempt: attemptEl.getAttribute("data-text"),
-            score: totalScore
+            score: totalScore,
+            newQ1: newQ1El.getAttribute("data-text"),
+            newQ2: newQ2El.getAttribute("data-text"),
+            newQ3: newQ3El.getAttribute("data-text"),
+            newQ4: newQ4El.getAttribute("data-text"),
+            newQ5: newQ5El.getAttribute("data-text")
         };
 
-        document.getElementById("surveyForm").classList.add("hidden");
-
         if (totalScore > 35) {
+            document.getElementById("surveyForm").classList.add("hidden");
             document.getElementById("vulnerableSection").classList.remove("hidden");
         } else {
-            sendToGoogleSheets(formDataCache);
-            showFinalScreen(true);
+            document.getElementById("mainSubmitBtn").disabled = true;
+            document.getElementById("mainLoader").classList.remove("hidden");
+            sendToGoogleSheets(formDataCache).then(() => {
+                document.getElementById("surveyForm").classList.add("hidden");
+                showFinalScreen(true);
+            });
         }
     });
 
@@ -514,16 +577,16 @@
     function skipContactForm() {
         formDataCache.name = "Declined to share";
         formDataCache.mobile = "Declined to share";
-        sendToGoogleSheets(formDataCache);
-        document.getElementById("vulnerableSection").classList.add("hidden");
-        showFinalScreen(false);
+        sendToGoogleSheets(formDataCache).then(() => {
+            document.getElementById("vulnerableSection").classList.add("hidden");
+            showFinalScreen(false);
+        });
     }
 
     function submitFinalVulnerable() {
         const name = document.getElementById("userName").value.trim();
         const mobile = document.getElementById("userMobile").value.trim();
 
-        // यदि यूजर ने मोबाइल नंबर भरा है, तो सुनिश्चित करें कि वह पूरे 10 अंकों का हो
         if (mobile !== "" && mobile.length !== 10) {
             alert("कृपया ठीक 10 अंकों का वैध मोबाइल नंबर दर्ज करें।");
             return;
@@ -533,7 +596,7 @@
         formDataCache.mobile = mobile || "Not Provided";
 
         document.getElementById("vulnSubmitBtn").disabled = true;
-        document.getElementById("vulnLoader").classList.add("hidden");
+        document.getElementById("vulnLoader").classList.remove("hidden");
 
         sendToGoogleSheets(formDataCache).then(() => {
             document.getElementById("vulnerableSection").classList.add("hidden");
@@ -548,10 +611,10 @@
 
         if (includeThankYou) {
             heading.innerText = "🙏 धन्यवाद!";
-            text.innerText = " सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।";
+            text.innerText = " सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।";
         } else {
             heading.innerText = "सहायता एवं परामर्श केंद्र";
-            text.innerText = "सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।";
+            text.innerText = "सहायता के लिए आप  जिला प्रशासन के नशा मुक्ति केंद्र गनेड़ीवाल धर्मशाला भवन , जिला चिकित्सालय मंदसौर या  हेल्पलाइन नंबर 8085993113 पर संपर्क कर सकते हैं।";
         }
 
         finalSection.classList.remove("hidden");
